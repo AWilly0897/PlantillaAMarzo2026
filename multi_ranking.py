@@ -265,23 +265,23 @@ for objetivo in range(100):
         </tr>
         """
 
-    html += """
+html += """
     </table>
     </div>
     """
 
 html += """
+{% include 'nav_pie.html' %}
+
 </body>
 </html>
 """
-
 
 with open(
     "templates/multi_ranking.html",
     "w",
     encoding="utf-8"
 ) as f:
-
     f.write(html)
 
 print("Generado: templates/multi_ranking.html")

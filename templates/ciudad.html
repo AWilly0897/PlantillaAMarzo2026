@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ciudad de Buenos Aires</title>
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='image/favicon.ico') }}"
+          type="image/x-icon">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+
+    <div class="ciudad-container">
+
+        <h2>Ciudad de Buenos Aires</h2>
+
+        <form method="GET" class="filtros-ciudad">
+
+            <div class="campo">
+                <label for="fecha">Fecha</label>
+
+                <input
+                    type="date"
+                    id="fecha"
+                    name="fecha"
+                    value="{{ fecha }}">
+            </div>
+
+            <div class="campo">
+
+                <label for="turno">Turno</label>
+
+                <select name="turno" id="turno">
+
+                    <option value="Previa"
+                        {% if turno == "Previa" %}selected{% endif %}>
+                        Previa
+                    </option>
+
+                    <option value="Primera"
+                        {% if turno == "Primera" %}selected{% endif %}>
+                        Primera
+                    </option>
+
+                    <option value="Matutina"
+                        {% if turno == "Matutina" %}selected{% endif %}>
+                        Matutina
+                    </option>
+
+                    <option value="Vespertina"
+                        {% if turno == "Vespertina" %}selected{% endif %}>
+                        Vespertina
+                    </option>
+
+                    <option value="Nocturna"
+                        {% if turno == "Nocturna" %}selected{% endif %}>
+                        Nocturna
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button type="submit">
+                Consultar
+            </button>
+
+        </form>
+
+        {% if premios %}
+
+        <div class="cabeza-box">
+
+            <span class="titulo-cabeza">
+                Cabeza
+            </span>
+
+            <span class="numero-cabeza">
+                {{ premios[0].numero }}
+            </span>
+
+        </div>
+
+        <details class="accordion" open>
+
+            <summary>
+                Premios del Sorteo Ciudad de Buenos Aires
+                - {{ fecha }} - {{ turno }}
+            </summary>
+
+            <div class="accordion-content">
+
+                {% for premio in premios %}
+
+                <div class="fila-premio">
+
+                    <span class="posicion">
+                        {{ premio.posicion }}°
+                    </span>
+
+                    <span class="numero">
+                        {{ premio.numero }}
+                    </span>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </details>
+
+        {% else %}
+
+        <div class="sin-resultados">
+
+            <p>
+                No hay resultados disponibles para
+                la fecha {{ fecha }}
+                y el turno {{ turno }}.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    {% include 'nav_loterias.html' %}
+
+</body>
+</html>

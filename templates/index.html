@@ -1,518 +1,403 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="../favicon.ico">
+    <link rel="icon" href="{{ url_for('static', filename='image/favicon.ico') }}" type="image/x-icon">
 
     <title>Quinela Ciudad - Estadísticas</title>
 
     <style>
-
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        body{
-            font-family:Arial, Helvetica, sans-serif;
-            background:#eef2f7;
-            color:#333;
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #eef2f7;
+            color: #333;
         }
 
-        .container{
-            max-width:1400px;
-            margin:auto;
-            padding:20px;
+        .container {
+            max-width: 1400px;
+            margin: auto;
+            padding: 20px;
         }
 
-        .hero{
-            margin-bottom:25px;
+        .hero {
+            margin-bottom: 25px;
         }
 
-        .hero img{
-            width:100%;
-            border-radius:12px;
-            box-shadow:0 4px 15px rgba(0,0,0,.15);
+        .hero img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .15);
         }
 
-        .card{
-            background:white;
-            border-radius:15px;
-            padding:25px;
-            margin-bottom:25px;
-            box-shadow:0 3px 12px rgba(0,0,0,.10);
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, .10);
         }
+
         /* ==========================
         BLOQUE BIENVENIDA
         ========================== */
 
-        .bienvenida{
-            padding:25px 30px;
+        .bienvenida {
+            padding: 25px 30px;
         }
 
-        .bienvenida-titulo{
-            margin-bottom:18px;
-            border-bottom:2px solid #e5e7eb;
-            padding-bottom:10px;
+        .bienvenida-titulo {
+            margin-bottom: 18px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 10px;
         }
 
-        .bienvenida-titulo h2{
-            color:#0d6efd;
-            font-size:32px;
-            margin:0;
+        .bienvenida-titulo h2 {
+            color: #0d6efd;
+            font-size: 32px;
+            margin: 0;
         }
 
-        .bienvenida-contenido p{
-            font-size:18px;
-            line-height:1.7;
-            margin-bottom:12px;
-            color:#333;
-        }
-        .card h2{
-            color:#0d6efd;
-            margin-bottom:15px;
+        .bienvenida-contenido p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 12px;
+            color: #333;
         }
 
-        .card p{
-            margin-bottom:20px;
+        .card h2 {
+            color: #0d6efd;
+            margin-bottom: 15px;
         }
 
-        .form-busqueda{
-            display:flex;
-            gap:10px;
-            flex-wrap:wrap;
+        .card p {
+            margin-bottom: 20px;
         }
 
-        .form-busqueda input{
-            flex:1;
-            min-width:250px;
-            padding:12px;
-            border:1px solid #ccc;
-            border-radius:8px;
+        .form-busqueda {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
-        .form-busqueda button{
-            background:#0d6efd;
-            color:white;
-            border:none;
-            padding:12px 20px;
-            border-radius:8px;
-            cursor:pointer;
+        .form-busqueda input {
+            flex: 1;
+            min-width: 250px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
         }
 
-        .resultado{
-            margin-top:20px;
-            background:#f5f7fb;
-            border-left:5px solid #0d6efd;
-            padding:15px;
-            border-radius:8px;
+        .form-busqueda button {
+            background: #0d6efd;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
         }
 
-        .resultado pre{
-            white-space:pre-wrap;
-            font-family:Consolas, monospace;
+        .resultado {
+            margin-top: 20px;
+            background: #f5f7fb;
+            border-left: 5px solid #0d6efd;
+            padding: 15px;
+            border-radius: 8px;
         }
 
-        .grid-herramientas{
-            display:grid;
-            grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-            gap:15px;
+        .resultado pre {
+            white-space: pre-wrap;
+            font-family: Consolas, monospace;
         }
 
-        .tool-card{
-            border-radius:12px;
-            padding:15px;
-            text-align:center;
-            color:white;
-            box-shadow:0 4px 12px rgba(0,0,0,.15);
+        .grid-herramientas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
         }
 
-        .tool-card h3{
-            font-size:18px;
-            margin-bottom:10px;
+        .tool-card {
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
         }
 
-        .tool-card p{
-            font-size:14px;
-            min-height:40px;
-            margin-bottom:12px;
+        .tool-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
         }
 
-        .tool-card button{
-            background:white;
-            color:#333;
-            border:none;
-            padding:10px 18px;
-            border-radius:8px;
-            font-weight:bold;
-            cursor:pointer;
-            width:100%;
+        .tool-card p {
+            font-size: 14px;
+            min-height: 40px;
+            margin-bottom: 12px;
         }
 
-        .tool-card button:hover{
-            background:#f5f5f5;
+        .tool-card .btn-tool {
+            display: block;
+            background: white;
+            color: #333;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            width: 100%;
+            transition: background 0.15s ease;
         }
 
-        .verde{
-            background:linear-gradient(135deg,#16a34a,#15803d);
+        .tool-card .btn-tool:hover {
+            background: #f5f5f5;
         }
 
-        .rojo{
-            background:linear-gradient(135deg,#ef4444,#dc2626);
+        .verde {
+            background: linear-gradient(135deg, #16a34a, #15803d);
         }
 
-        .violeta{
-            background:linear-gradient(135deg,#7c3aed,#6366f1);
+        .rojo {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
         }
 
-        .naranja{
-            background:linear-gradient(135deg,#f59e0b,#d97706);
+        .violeta {
+            background: linear-gradient(135deg, #7c3aed, #6366f1);
         }
 
-        .azul{
-            background:linear-gradient(135deg,#0ea5e9,#2563eb);
+        .naranja {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
         }
 
-        .gris{
-            background:linear-gradient(135deg,#64748b,#475569);
+        .azul {
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+        }
+
+        .gris {
+            background: linear-gradient(135deg, #64748b, #475569);
         }
 
         /* =========================
         AVISO LEGAL
-       ========================= */
+        ========================= */
 
-    .aviso-legal{
-        background:#ffffff;
-        margin:30px auto;
-        padding:35px;
-        border-radius:20px;
-        box-shadow:0 4px 12px rgba(0,0,0,.08);
-    }
-
-    .aviso-legal h2{
-        color:#0d6efd;
-        font-size:2rem;
-        margin-bottom:15px;
-    }
-
-    .aviso-legal hr{
-        border:none;
-        border-top:2px solid #dcdcdc;
-        margin-bottom:25px;
-    }
-
-    .aviso-legal p{
-        font-size:1.1rem;
-        line-height:1.9;
-        color:#333;
-    margin-bottom:18px;
-    }
-
-@media (max-width:768px){
-
-    .aviso-legal{
-        padding:25px;
-    }
-
-    .aviso-legal h2{
-        font-size:1.6rem;
-    }
-
-    .aviso-legal p{
-        font-size:1rem;
-    }
-
-}
-        .publicidad{
-            background:#fff;
-            border:2px dashed #b8b8b8;
-            text-align:center;
-            padding:35px;
-            border-radius:12px;
-            margin-top:25px;
+        .aviso-legal {
+            background: #ffffff;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
         }
 
-        .publicidad h3{
-            font-weight:normal;
-            color:#666;
+        .aviso-legal h2 {
+            color: #0d6efd;
+            font-size: 1rem;
+            margin-bottom: 15px;
         }
 
-        footer{
-            text-align:center;
-            margin-top:30px;
-            padding:20px;
-            color:#666;
+        .aviso-legal hr {
+            border: none;
+            border-top: 2px solid #dcdcdc;
+            margin-bottom: 25px;
         }
 
+        .aviso-legal p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width:768px) {
+            .aviso-legal {
+                padding: 25px;
+            }
+
+            .aviso-legal h2 {
+                font-size: 1rem;
+            }
+
+            .aviso-legal p {
+                font-size: 1rem;
+            }
+        }
+
+        .publicidad {
+            background: #fff;
+            border: 2px dashed #b8b8b8;
+            text-align: center;
+            padding: 35px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        .publicidad h3 {
+            font-weight: normal;
+            color: #666;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: #666;
+        }
     </style>
 
 </head>
 
 <body>
 
-<div class="container">
+    <div class="container">
 
-    <header class="hero">
+        <header class="hero">
+            <img src="{{ url_for('static', filename='image/Designer.png') }}" alt="Quinela Ciudad">
+        </header>
 
-        <img
-        src="{{ url_for('static', filename='image/Designer.png') }}"
-        alt="Quinela Ciudad">
-
-    </header>
-
-    
-    <div class="card bienvenida">
-
-    <div class="bienvenida-titulo">
-        <h2>Bienvenido</h2>
-    </div>
-
-    <div class="bienvenida-contenido">
-
-        <p>
-            Esta página está dedicada al análisis profundo de los resultados de la Quiniela de la Ciudad.
-        </p>
-
-        <p>
-            La información procesada abarca desde el 02/01/2023 hasta la actualidad y utiliza diferentes modelos
-            estadísticos, análisis históricos, frecuencias, repeticiones, acompañantes y comparaciones de resultados.
-        </p>
-
-        <p>
-            Aquí podrás consultar resultados diarios, históricos completos, estadísticas generales de los pares del 00 al 99,
-            análisis de acompañantes, matrices comparativas y herramientas desarrolladas específicamente para estudiar el
-            comportamiento de los números a lo largo del tiempo.
-        </p>
-
-        <p>
-            Introduce un número o par y obtén automáticamente estudios estadísticos basados en miles de registros históricos
-            almacenados en la base de datos.
-        </p>
-
-    </div>
-
-</div>
-
-
-
-    <!-- ANALIZADOR PRINCIPAL -->
-
-    <div class="card">
-
-        <h2>Algoritmos Estadísticos</h2>
-
-        <p>
-            Permite identificar la cantidad de veces que un par ha aparecido
-            en el conjunto de sorteos registrados.
-        </p>
-        <p>ingrese un par y encontrará que números salieron junto al par que ingresó</p>
-        <form method="POST" class="form-busqueda">
-
-            <input
-                type="text"
-                name="par"
-                placeholder="Ingrese un par">
-
-            <button type="submit">
-                Analizar
-            </button>
-
-        </form>
-
-        {% if resultado %}
-        <div class="resultado">
-            <pre>{{ resultado }}</pre>
-        </div>
-        {% endif %}
-
-    </div>
-
-    <!-- ACCESO RAPIDO -->
-
-    <div class="card">
-
-        <h2>Acceso Rápido a Herramientas</h2>
-
-        <div class="grid-herramientas">
-
-            <div class="tool-card verde">
-
-                <h3>Pares Frecuentes</h3>
-
-                <p>
-                    Números con mayor aparición histórica.
-                </p>
-
-                <form action="/pares_frecuentes" method="get">
-                    <button type="submit">
-                        Abrir
-                    </button>
-                </form>
-
+        <div class="card bienvenida">
+            <div class="bienvenida-titulo">
+                <h2>Bienvenido</h2>
             </div>
 
-            <div class="tool-card rojo">
-
-                <h3>Pares NO Frecuentes</h3>
-
+            <div class="bienvenida-contenido">
                 <p>
-                    Números con menor aparición histórica.
+                    Esta página está dedicada al análisis profundo de los resultados de la Quiniela de la Ciudad.
                 </p>
 
-                <form action="/pares_no_frecuentes" method="get">
-                    <button type="submit">
-                        Abrir
-                    </button>
-                </form>
-
-            </div>
-
-            <div class="tool-card violeta">
-
-                <h3>Pares por Año</h3>
-
                 <p>
-                    Evolución histórica anual.
+                    La información procesada abarca desde el 02/01/2023 hasta la actualidad y utiliza diferentes modelos
+                    estadísticos, análisis históricos, frecuencias, repeticiones, acompañantes y comparaciones de
+                    resultados.
                 </p>
 
-                <form action="/pares_por_anio" method="get">
-                    <button type="submit">
-                        Abrir
-                    </button>
-                </form>
-
-            </div>
-
-            <div class="tool-card naranja">
-
-                <h3>Ranking General</h3>
-
                 <p>
-                    Estadísticas del 00 al 99.
+                    Aquí podrás consultar resultados diarios, históricos completos, estadísticas generales de los pares
+                    del 00 al 99, análisis de acompañantes, matrices comparativas y herramientas desarrolladas específicamente para
+                    estudiar el comportamiento de los números a lo largo del tiempo.
                 </p>
 
-                <form action="/multi_ranking" method="get">
-                    <button type="submit">
-                        Abrir
-                    </button>
-                </form>
-
-            </div>
-
-            <div class="tool-card azul">
-
-                <h3>Multi Objetivos</h3>
-
                 <p>
-                    Análisis simultáneo de pares.
+                    Introduce un número o par y obtén automáticamente estudios estadísticos basados en miles de
+                    registros históricos
                 </p>
-
-                <form action="/multi_objetivos" method="get">
-                    <button type="submit">
-                        Abrir
-                    </button>
-                </form>
-
             </div>
-
-            <div class="tool-card gris">
-
-                <h3>Histórico Completo</h3>
-
-                <p>
-                    Todos los sorteos registrados.
-                </p>
-
-                <form action="/quiniela" method="get">
-                    <button type="submit">
-                        Abrir
-                    </button>
-                </form>
-
-            </div>
-
         </div>
 
+        <!-- ANALIZADOR PRINCIPAL -->
+        <div class="card">
+            <h2>Algoritmos Estadísticos</h2>
+
+            <p>
+                Permite identificar la cantidad de veces que un par ha aparecido
+                en el conjunto de sorteos registrados.
+            </p>
+            <p>Ingrese un par y encontrará qué números salieron junto al par que ingresó</p>
+
+            <form method="POST" class="form-busqueda">
+                <input type="text" name="par" placeholder="Ingrese un par">
+                <button type="submit">Analizar</button>
+            </form>
+
+            {% if resultado %}
+            <div class="resultado">
+                <pre>{{ resultado }}</pre>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- ACCESO RAPIDO -->
+        <div class="card">
+            <h2>Acceso Rápido a Herramientas</h2>
+
+            <div class="grid-herramientas">
+                <div class="tool-card verde">
+                    <h3>Pares Frecuentes</h3>
+                    <p>Números con mayor aparición histórica.</p>
+                    <a href="{{ url_for('pares_frecuentes') }}" class="btn-tool">Abrir</a>
+                </div>
+
+                <div class="tool-card rojo">
+                    <h3>Pares NO Frecuentes</h3>
+                    <p>Números con menor aparición histórica.</p>
+                    <a href="{{ url_for('pares_no_frecuentes') }}" class="btn-tool">Abrir</a>
+                </div>
+
+                <div class="tool-card violeta">
+                    <h3>Pares por Año</h3>
+                    <p>Evolución histórica anual.</p>
+                    <a href="{{ url_for('pares_por_anio') }}" class="btn-tool">Abrir</a>
+                </div>
+
+                <div class="tool-card naranja">
+                    <h3>Ranking General</h3>
+                    <p>Estadísticas del 00 al 99.</p>
+                    <a href="{{ url_for('multi_ranking') }}" class="btn-tool">Abrir</a>
+                </div>
+
+                <div class="tool-card azul">
+                    <h3>Multi Objetivos</h3>
+                    <p>Análisis simultáneo de pares.</p>
+                    <a href="{{ url_for('multi_objetivos') }}" class="btn-tool">Abrir</a>
+                </div>
+
+                <div class="tool-card gris">
+                    <h3>Histórico Completo</h3>
+                    <p>Todos los sorteos registrados.</p>
+                    <a href="{{ url_for('quiniela') }}" class="btn-tool">Abrir</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- MENÚ RENOVADO DE LOTERÍAS -->
+        {% include 'nav_loterias.html' %}
+
+        <!-- PUBLICIDAD -->
+        <div class="publicidad">
+            <h3>ESPACIO PUBLICITARIO 728 x 90</h3>
+        </div>
+
+                <!-- AVISO LEGAL -->
+        <section class="card aviso-legal">
+            <h2>⚖️ Información y Responsabilidad de Uso</h2>
+            <hr>
+            <p>
+                Este sitio web tiene fines exclusivamente informativos y estadísticos.
+            </p>
+            <p>
+                Los análisis, frecuencias, rankings, matrices, comparativas y demás
+                herramientas disponibles en esta plataforma se generan mediante el
+                procesamiento de resultados históricos publicados oficialmente.
+            </p>
+            <p>
+                La información presentada debe interpretarse únicamente como material
+                de consulta y estudio estadístico.
+            </p>
+            <p>
+                Ninguna estadística, tendencia o frecuencia mostrada garantiza la
+                ocurrencia futura de un resultado determinado.
+            </p>
+            <p>
+                Toda decisión tomada por el usuario basada en la información contenida
+                en este sitio es de su exclusiva responsabilidad.
+            </p>
+            <p>
+                Al utilizar esta plataforma, el usuario acepta que los resultados y
+                herramientas ofrecidos tienen carácter informativo y educativo.
+            </p>
+        </section>
+        {% include 'nav_pie.html' %}
+        <footer>
+            QUINELA CIUDAD © 2026 Ernesto Ireneo Lora
+        </footer>
+
     </div>
-    <div class="card">
-
-    <h2>Loterías</h2>
-
-    <div style="margin:20px 0; text-align:center;">
-
-        <a href="{{ url_for('provincia') }}"
-           style="display:inline-block;
-           padding:12px 20px;
-           margin:5px;
-           background:#2563eb;
-           color:white;
-           text-decoration:none;
-           border-radius:8px;">
-           Provincia
-        </a>
-
-        <a href="{{ url_for('cordoba') }}"
-           style="display:inline-block;
-           padding:12px 20px;
-           margin:5px;
-           background:#16a34a;
-           color:white;
-           text-decoration:none;
-           border-radius:8px;">
-           Córdoba
-        </a>
-
-    </div>
-
-</div>
-    <div class="publicidad">
-        <h3>ESPACIO PUBLICITARIO 728 x 90</h3>
-    </div>
-
-    <section class="card aviso-legal">
-    <h2>⚖️ Información y Responsabilidad de Uso</h2>
-
-    <hr>
-
-    <p>
-        Este sitio web tiene fines exclusivamente informativos y estadísticos.
-    </p>
-
-    
-    <p>
-        Los análisis, frecuencias, rankings, matrices, comparativas y demás
-        herramientas disponibles en esta plataforma se generan mediante el
-        procesamiento de resultados históricos publicados oficialmente.
-    </p>
-
-    <p>
-        La información presentada debe interpretarse únicamente como material
-        de consulta y estudio estadístico.
-    </p>
-
-    <p>
-        Ninguna estadística, tendencia o frecuencia mostrada garantiza la
-        ocurrencia futura de un resultado determinado.
-    </p>
-
-    <p>
-        Toda decisión tomada por el usuario basada en la información contenida
-        en este sitio es de su exclusiva responsabilidad.
-    </p>
-
-    <p>
-        Al utilizar esta plataforma, el usuario acepta que los resultados y
-        herramientas ofrecidos tienen carácter informativo y educativo.
-    </p>
-    </section>
-
-    <footer>
-        QUINELA CIUDAD © 2026 Ernesto Ireneo Lora
-    </footer>
-
-</div>
 
 </body>
+
 </html>
+

@@ -177,10 +177,12 @@ tr:hover {{
 
 </div>
 
-</body>
+{{% include 'nav_pie.html' %}}
 
+</body>
 </html>
 """
+
 
 # ==========================================
 # Guardar HTML
@@ -198,7 +200,6 @@ with open(
     "w",
     encoding="utf-8"
 ) as archivo:
-
     archivo.write(html)
 
 print(f"Archivo generado: {ruta_salida}")

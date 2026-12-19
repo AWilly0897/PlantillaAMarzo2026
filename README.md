@@ -42,9 +42,6 @@ cd Quiniela
 Crear entorno virtual:
 
 
-
-
-
 source venv/bin/activate
 Instalar dependencias:
 

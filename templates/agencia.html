@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agencia de Quiniela | Ubicación</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6f9;
+            color: #222;
+        }
+
+        header {
+            background: #0F172A;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        nav {
+            background: #0078D7;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+        }
+
+        nav a:hover {
+            background: #005cb0;
+        }
+
+        .contenedor {
+            width: 95%;
+            max-width: 1200px;
+            margin: 25px auto;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.08);
+        }
+
+        .tarjeta h2 {
+            color: #0078D7;
+            margin-bottom: 20px;
+        }
+
+        .informacion p {
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .galeria {
+            background: #e5e7eb;
+            border: 2px dashed #aaa;
+            padding: 50px 20px;
+            text-align: center;
+            border-radius: 10px;
+            color: #555;
+        }
+
+        .mapa {
+            width: 100%;
+            height: 420px;
+            border: 0;
+            border-radius: 10px;
+        }
+
+        .boton {
+            display: inline-block;
+            background: #0078D7;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .boton:hover {
+            background: #005cb0;
+        }
+
+        footer {
+            background: #0F172A;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 28px;
+            }
+
+            .tarjeta {
+                padding: 18px;
+            }
+
+            .mapa {
+                height: 320px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        <h1>Agencia de Quiniela</h1>
+        <p>Ciudad Autónoma de Buenos Aires</p>
+    </header>
+
+    <nav>
+        <a href="{{ url_for('inicio') }}">Inicio</a>
+        <a href="{{ url_for('quiniela') }}">Histórico</a>
+        <a href="{{ url_for('agencia') }}">Agencia</a>
+        <a href="#ubicacion">Ubicación</a>
+    </nav>
+
+    <main class="contenedor">
+
+        <section class="tarjeta informacion">
+
+            <h2>Nuestra Agencia</h2>
+
+            <p>
+                Bienvenidos a nuestra agencia de quiniela,
+                situada en la Ciudad Autónoma de Buenos Aires.
+            </p>
+
+            <p>
+                <strong>Titular:</strong>
+                Alejandro Entrena
+            </p>
+
+            <p>
+                <strong>Dirección:</strong>
+                 Echeverría 1435
+            </p>
+
+            <p>
+                <strong>Referencias:</strong>
+                Avenida del Libertador y Migueletes
+            </p>
+
+            <p>
+                <strong>Comuna:</strong> 13
+            </p>
+
+            <p>
+                <strong>Local:</strong>
+                Primer local de la galería
+            </p>
+
+        </section>
+
+        <section class="tarjeta">
+
+            <h2>Conoce nuestra Agencia</h2>
+
+            <div class="galeria">
+                <p>Próximamente fotografías del local</p>
+            </div>
+
+        </section>
+
+        <section class="tarjeta" id="ubicacion">
+
+            <h2>Cómo llegar</h2>
+
+            <p>
+                Consulta nuestra ubicación en el mapa.
+            </p>
+
+            <br>
+
+            <iframe
+                class="mapa"
+                title="Mapa de ubicación de la agencia"
+                src="{{ mapa }}"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+
+            <a
+                class="boton"
+                href="{{ indicaciones }}"
+                target="_blank"
+                rel="noopener noreferrer">
+                Cómo llegar con Google Maps
+            </a>
+
+        </section>
+
+        <section class="tarjeta">
+
+            <h2>Contacto</h2>
+
+            <p>
+                Próximamente incorporaremos nuestros
+                horarios de atención y medios de contacto.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>QUINELA CIUDAD © 2026 Ernesto Ireneo Lora</p>
+    </footer>
+
+</body>
+</html>

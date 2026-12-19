@@ -246,9 +246,12 @@ html += """
 
 </div>
 
+{% include 'nav_pie.html' %}
+
 </body>
 </html>
 """
+
 with open(
     "templates/pares_frecuentes.html",
     "w",

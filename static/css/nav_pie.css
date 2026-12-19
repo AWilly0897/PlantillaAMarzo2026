@@ -1,0 +1,98 @@
+/* =====================================
+   NAVEGACIÓN INFERIOR DE ESTADÍSTICAS
+   QUINELA
+===================================== */
+
+.nav-pie-estadisticas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px 25px;
+
+    background: linear-gradient(
+        135deg,
+        #1e3a8a,
+        #2563eb
+    );
+
+    border-radius: 14px;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+
+    font-family: Arial, Helvetica, sans-serif;
+    box-sizing: border-box;
+}
+
+/* TEXTO DE UBICACIÓN */
+
+.nav-pie-estadisticas p {
+    margin: 0;
+
+    color: #e0e7ff;
+
+    font-size: 16px;
+}
+
+.nav-pie-estadisticas strong {
+    color: white;
+
+    font-weight: 700;
+}
+
+/* BOTÓN VOLVER */
+
+.nav-pie-estadisticas .nav-volver {
+    background: white;
+
+    color: #1e40af;
+
+    border: none;
+
+    border-radius: 9px;
+
+    padding: 12px 22px;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.nav-pie-estadisticas .nav-volver:hover {
+    background: #dbeafe;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.nav-pie-estadisticas .nav-volver:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 3px;
+}
+
+/* DISEÑO PARA CELULARES */
+
+@media (max-width: 600px) {
+
+    .nav-pie-estadisticas {
+        flex-direction: column;
+
+        text-align: center;
+
+        padding: 20px 15px;
+    }
+
+    .nav-pie-estadisticas .nav-volver {
+        width: 100%;
+    }
+}

@@ -230,9 +230,12 @@ html += """
 
 </div>
 
+{% include 'nav_pie.html' %}
+
 </body>
 </html>
 """
+
 
 with open(
     "templates/pares_no_frecuentes.html",
@@ -240,6 +243,7 @@ with open(
     encoding="utf-8"
 ) as f:
     f.write(html)
+
 
 print(
     "Archivo generado: templates/pares_no_frecuentes.html"

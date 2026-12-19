@@ -1,0 +1,104 @@
+<style>
+    /* Estilos del menú compartido: aislados para evitar afectar otras páginas */
+    .nav-loterias { background: #fff; border-radius: 16px; padding: clamp(19px,3vw,30px); margin: 0 0 18px; box-shadow: 0 3px 14px rgba(26,45,75,.09); font-family: Arial, Helvetica, sans-serif; }
+    .nav-loterias * { box-sizing: border-box; }
+    .nav-loterias h2 { color: #0d6efd; font-size: clamp(1.35rem,2.5vw,1.8rem); margin: 0 0 9px; }
+    .nav-loterias .nav-descripcion { color: #526077; line-height: 1.5; margin: 0 0 22px; }
+    .nav-loterias .nav-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,175px),1fr)); gap: 12px; }
+    .nav-loterias .nav-boton { display: flex; align-items: center; justify-content: center; min-height: 49px; padding: 11px 13px; border-radius: 10px; color: #fff; font-weight: 700; text-decoration: none; text-align: center; box-shadow: 0 3px 8px rgba(0,0,0,.10); transition: transform .15s, filter .15s; }
+    .nav-loterias .nav-boton:hover { transform: translateY(-2px); filter: brightness(.92); }
+    .nav-loterias .nav-boton:focus-visible, .nav-loterias .nav-volver:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+    .nav-loterias .nav-boton.activo { outline: 3px solid #1e293b; outline-offset: 2px; }
+    .nav-loterias .nav-inicio { background: #334155; }
+    .nav-loterias .nav-ciudad { background: #0faaa0; }
+    .nav-loterias .nav-buenosaires { background: #2563eb; }
+    .nav-loterias .nav-cordoba { background: #16a34a; }
+    .nav-loterias .nav-santafe { background: #c2410c; }
+    .nav-loterias .nav-entrerios { background: #7c3aed; }
+    .nav-loterias .nav-mendoza { background: #dc2626; }
+    .nav-loterias .nav-uruguaya { background: #0284c7; }
+    .nav-loterias .nav-pie { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 22px; padding-top: 18px; border-top: 1px solid #e5e7eb; }
+    .nav-loterias .nav-pie p { margin: 0; font-size: .92rem; color: #64748b; }
+    .nav-loterias .nav-volver { border: 1px solid #cbd5e1; background: #f1f5f9; color: #1e293b; border-radius: 9px; padding: 11px 18px; font: bold .94rem Arial, sans-serif; cursor: pointer; }
+    .nav-loterias .nav-volver:hover { background: #e2e8f0; }
+    @media (max-width:600px) {
+        .nav-loterias { padding: 20px 16px; border-radius: 14px; }
+        .nav-loterias .nav-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+        .nav-loterias .nav-boton { font-size: .88rem; padding: 11px 8px; }
+        .nav-loterias .nav-pie { flex-direction: column; align-items: stretch; text-align: center; }
+        .nav-loterias .nav-volver { width: 100%; }
+    }
+    @media (max-width:360px) { .nav-loterias .nav-grid { grid-template-columns: 1fr; } }
+
+    /* =========================================
+   MEJORAS PARA TELEFONOS MOVILES
+========================================= */
+
+@media (max-width: 600px) {
+
+    .nav-loterias h2 {
+        font-size: 24px;
+        line-height: 1.3;
+    }
+
+    .nav-loterias .nav-descripcion {
+        font-size: 17px;
+        line-height: 1.5;
+    }
+
+    .nav-loterias .nav-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .nav-loterias .nav-boton {
+        font-size: 16px;
+        min-height: 55px;
+        padding: 12px 8px;
+    }
+
+    .nav-loterias .nav-pie p {
+        font-size: 16px;
+    }
+
+    .nav-loterias .nav-volver {
+        font-size: 16px;
+        min-height: 48px;
+    }
+
+}
+
+
+</style>
+
+{% set nombres_rutas = {
+    'inicio': 'Inicio',
+    'ciudad': 'Ciudad',
+    'buenosaires': 'Buenos Aires',
+    'cordoba': 'Córdoba',
+    'santafe': 'Santa Fe',
+    'entrerios': 'Entre Ríos',
+    'mendoza': 'Mendoza',
+    'uruguaya': 'Uruguaya'
+} %}
+
+<nav class="nav-loterias" aria-label="Navegación de loterías">
+    <h2>¿A qué página querés ir?</h2>
+    <p class="nav-descripcion">Elegí una lotería para consultar sus resultados o volvé a la página principal.</p>
+    
+    <div class="nav-grid">
+        <a href="{{ url_for('inicio') }}" class="nav-boton nav-inicio {% if request.endpoint == 'inicio' %}activo{% endif %}" {% if request.endpoint == 'inicio' %}aria-current="page"{% endif %}>🏠 Inicio</a>
+        <a href="{{ url_for('ciudad') }}" class="nav-boton nav-ciudad {% if request.endpoint == 'ciudad' %}activo{% endif %}" {% if request.endpoint == 'ciudad' %}aria-current="page"{% endif %}>Ciudad</a>
+        <a href="{{ url_for('buenosaires') }}" class="nav-boton nav-buenosaires {% if request.endpoint == 'buenosaires' %}activo{% endif %}" {% if request.endpoint == 'buenosaires' %}aria-current="page"{% endif %}>Buenos Aires</a>
+        <a href="{{ url_for('cordoba') }}" class="nav-boton nav-cordoba {% if request.endpoint == 'cordoba' %}activo{% endif %}" {% if request.endpoint == 'cordoba' %}aria-current="page"{% endif %}>Córdoba</a>
+        <a href="{{ url_for('santafe') }}" class="nav-boton nav-santafe {% if request.endpoint == 'santafe' %}activo{% endif %}" {% if request.endpoint == 'santafe' %}aria-current="page"{% endif %}>Santa Fe</a>
+        <a href="{{ url_for('entrerios') }}" class="nav-boton nav-entrerios {% if request.endpoint == 'entrerios' %}activo{% endif %}" {% if request.endpoint == 'entrerios' %}aria-current="page"{% endif %}>Entre Ríos</a>
+        <a href="{{ url_for('mendoza') }}" class="nav-boton nav-mendoza {% if request.endpoint == 'mendoza' %}activo{% endif %}" {% if request.endpoint == 'mendoza' %}aria-current="page"{% endif %}>Mendoza</a>
+        <a href="{{ url_for('uruguaya') }}" class="nav-boton nav-uruguaya {% if request.endpoint == 'uruguaya' %}activo{% endif %}" {% if request.endpoint == 'uruguaya' %}aria-current="page"{% endif %}>Uruguaya</a>
+    </div>
+
+    <div class="nav-pie">
+        <p>Estás en: <strong>{{ nombres_rutas.get(request.endpoint, 'Herramientas') }}</strong></p>
+        <button type="button" class="nav-volver" data-inicio="{{ url_for('inicio') }}" onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = this.dataset.inicio; }">← Volver a la página anterior</button>
+    </div>
+</nav>

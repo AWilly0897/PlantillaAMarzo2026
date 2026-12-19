@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Provincia de Buenos Aires</title>
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-
+    <title>Tombola Entre Rios</title>
+    <link rel="icon"
+          href="{{ url_for('static', filename='image/favicon.ico') }}"
+          type="image/x-icon">
     <link rel="stylesheet"
     href="{{ url_for('static', filename='css/styles.css') }}">
 
@@ -13,11 +14,11 @@
 
 <body>
 
-<div class="provincia-container">
+<div class="entrerios-container">
 
-    <h2>Provincia de Buenos Aires</h2>
+    <h2>Tombola Entre Rios</h2>
 
-    <form method="GET" class="filtros-provincia">
+    <form method="GET" class="filtros-entrerios">
 
         <div class="campo">
             <label>Fecha</label>
@@ -60,7 +61,7 @@
     <details class="accordion" open>
 
         <summary>
-            Premios del Sorteo Provincia de Buenos Aires - {{ fecha }} - {{ turno }}
+            Tombola Entre Rios - {{ fecha }} - {{ turno }}
         </summary>
 
         <div class="accordion-content">
@@ -77,7 +78,7 @@
                     {{ premio.numero }}
                 </span>
 
-            </div>
+             </div>
 
             {% endfor %}
 
@@ -85,9 +86,21 @@
 
     </details>
 
-    {% endif %}
+    {% else %}
 
-</div>
+            <div class="sin-resultados">
 
+                <p>
+                    No hay resultados disponibles para
+                    la fecha {{ fecha }}
+                    y el turno {{ turno }}.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+{% include 'nav_loterias.html' %}
 </body>
 </html>

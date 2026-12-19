@@ -180,6 +180,8 @@ tr:hover {{
 
 {df_final.to_html(index=False, escape=False)}
 
+{{% include 'nav_pie.html' %}}
+
 </body>
 </html>
 """

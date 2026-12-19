@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Quiniela de Santa Fe</title>
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='image/favicon.ico') }}"
+          type="image/x-icon">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+
+    <div class="santafe-container">
+
+        <h2>Quiniela de Santa Fe</h2>
+
+        <!-- FORMULARIO DE CONSULTA -->
+
+        <form method="GET"
+              action="{{ url_for('santafe') }}"
+              class="filtros-santafe">
+
+            <div class="campo">
+
+                <label for="fecha">Fecha</label>
+
+                <input
+                    type="date"
+                    id="fecha"
+                    name="fecha"
+                    value="{{ fecha }}"
+                    required
+                >
+
+            </div>
+
+            <div class="campo">
+
+                <label for="turno">Turno</label>
+
+                <select
+                    id="turno"
+                    name="turno"
+                    required
+                >
+
+                    <option value="PREVIA"
+                        {% if turno|upper == "PREVIA" %}selected{% endif %}>
+                        Previa
+                    </option>
+
+                    <option value="PRIMERA"
+                        {% if turno|upper == "PRIMERA" %}selected{% endif %}>
+                        Primera
+                    </option>
+
+                    <option value="MATUTINA"
+                        {% if turno|upper == "MATUTINA" %}selected{% endif %}>
+                        Matutina
+                    </option>
+
+                    <option value="VESPERTINA"
+                        {% if turno|upper == "VESPERTINA" %}selected{% endif %}>
+                        Vespertina
+                    </option>
+
+                    <option value="NOCTURNA"
+                        {% if turno|upper == "NOCTURNA" %}selected{% endif %}>
+                        Nocturna
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button type="submit">
+                Consultar
+            </button>
+
+        </form>
+
+        <!-- RESULTADOS DEL SORTEO -->
+
+        {% if premios %}
+
+            <div class="cabeza-box">
+
+                <span class="titulo-cabeza">
+                    Cabeza
+                </span>
+
+                <span class="numero-cabeza">
+                    {{ premios[0].numero }}
+                </span>
+
+            </div>
+
+            <!-- LISTA DE LOS 20 PREMIOS -->
+
+            <details class="accordion" open>
+
+                <summary>
+                    Premios del Sorteo Quiniela Santa Fe -
+                    {{ fecha }} - {{ turno }}
+                </summary>
+
+                <div class="accordion-content">
+
+                    {% for premio in premios %}
+
+                        <div class="fila-premio">
+
+                            <span class="posicion">
+                                {{ premio.posicion }}°
+                            </span>
+
+                            <span class="numero">
+                                {{ premio.numero }}
+                            </span>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </details>
+
+        {% else %}
+
+            <div class="sin-resultados">
+
+                <p>
+                    No hay resultados disponibles para
+                    la fecha {{ fecha }} y el turno {{ turno }}.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+{% include 'nav_loterias.html' %}
+</body>
+</html>

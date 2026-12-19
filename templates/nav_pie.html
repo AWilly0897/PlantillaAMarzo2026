@@ -1,0 +1,53 @@
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/nav_pie.css') }}">
+
+{% set nombres_secciones = {
+    'inicio': 'Inicio',
+    'pares_frecuentes': 'Pares Frecuentes',
+    'pares_no_frecuentes': 'Pares No Frecuentes',
+    'pares_por_anio': 'Pares por Año',
+    'multi_ranking': 'Ranking General',
+    'multi_objetivos': 'Multi Objetivos',
+    'quiniela': 'Histórico Completo'
+} %}
+
+
+<div class="nav-pie-estadisticas">
+
+    <p>
+        Estás en:
+        <strong>
+            {{ nombres_secciones.get(request.endpoint, 'Herramientas') }}
+        </strong>
+    </p>
+
+    <button
+        type="button"
+        class="nav-volver"
+        data-url-inicio="{{ url_for('inicio') }}"
+        onclick="volverAtras(this)">
+
+        ← Volver a la página anterior
+
+    </button>
+
+</div>
+
+
+<script>
+
+function volverAtras(boton) {
+
+    if (window.history.length > 1) {
+
+        window.history.back();
+
+    } else {
+
+        window.location.href =
+            boton.getAttribute('data-url-inicio');
+
+    }
+}
+
+</script>

@@ -398,12 +398,15 @@ for par_objetivo in objetivos:
 # =====================================
 
 html += """
+
 </div>
 
-</body>
+{% include 'nav_pie.html' %}
 
+</body>
 </html>
 """
+
 
 # =====================================
 # GUARDAR
@@ -415,5 +418,6 @@ with open(
     encoding="utf-8"
 ) as f:
     f.write(html)
+
 
 print("Generado: templates/multi_objetivos.html")
